@@ -1,0 +1,11 @@
+feature,mean_abs_shap
+void_fraction,1438.0256
+lcd,181.61311
+MolWt,106.97965
+FractionCSP3,101.62312
+pld,96.067505
+MolLogP,90.77667
+TPSA,77.894035
+NumAromaticRings,74.6097
+NumHAcceptors,53.5969
+NumHDonors,15.624745

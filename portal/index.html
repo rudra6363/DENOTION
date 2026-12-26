@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus MOF Database</title>
+    <script src="https://cdn.jsdelivr.net/npm/3dmol@1.8.0/build/3Dmol-min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f6f9; }
+        .container { max-width: 1400px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; color: #333; }
+        .search-bar { display: flex; gap: 10px; margin-bottom: 15px; }
+        input, select { padding: 8px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
+        input[type="text"] { flex: 1; }
+        button { padding: 8px 16px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #004999; }
+        .main-layout { display: grid; grid-template-columns: 400px 1fr; gap: 20px; }
+        .results-list { border: 1px solid #ddd; border-radius: 4px; height: 600px; overflow-y: auto; padding: 10px; background: #fafafa; }
+        .result-card { background: white; padding: 10px; margin-bottom: 8px; border: 1px solid #e1e4e8; border-radius: 4px; cursor: pointer; }
+        .result-card:hover { background-color: #f0f4f8; border-color: #0066cc; }
+        .viewer-panel { border: 1px solid #ddd; border-radius: 4px; padding: 15px; background: white; display: flex; flex-direction: column; }
+        #gviewer { width: 100%; height: 500px; position: relative; border: 1px solid #eee; border-radius: 4px; background: #fff; }
+        .filters { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; }
+        .toolbar { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Campus MOF Interactive Database</h1>
+        <div class="search-bar">
+            <input type="text" id="queryInput" placeholder="Search by numeric ID (e.g., 106689), formula, or space group...">
+            <button onclick="performSearch()">Search Database</button>
+        </div>
+        <div class="filters">
+            <label>Min Void Fraction:</label>
+            <select id="minVf" onchange="performSearch()">
+                <option value="0.0">Any</option>
+                <option value="0.2">&gt;= 20%</option>
+                <option value="0.4">&gt;= 40%</option>
+            </select>
+            <label>Min Surface Area:</label>
+            <select id="minSa" onchange="performSearch()">
+                <option value="0.0">Any</option>
+                <option value="500">&gt;= 500 m²/g</option>
+                <option value="1500">&gt;= 1500 m²/g</option>
+            </select>
+        </div>
+        <div class="main-layout">
+            <div id="resultsList" class="results-list">
+                <p style="color: #666; text-align: center;">Enter search criteria or click search to view structures.</p>
+            </div>
+            <div class="viewer-panel">
+                <div id="viewerHeader" style="font-weight: bold; margin-bottom: 10px; color: #444;">No Structure Selected</div>
+                <div class="toolbar">
+                    <button onclick="spinViewer()">Spin</button>
+                    <button onclick="resetViewer()">Reset</button>
+                    <a id="downloadCifBtn" style="display:none;"><button style="background-color: #28a745;">Download CIF</button></a>
+                </div>
+                <div id="gviewer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let viewer = null;
+        let spinning = false;
+
+        window.onload = function() {
+            let element = document.getElementById('gviewer');
+            viewer = $3Dmol.createViewer(element, {backgroundColor: 'white'});
+            performSearch();
+        };
+
+        function performSearch() {
+            let q = document.getElementById('queryInput').value;
+            let min_vf = document.getElementById('minVf').value;
+            let min_sa = document.getElementById('minSa').value;
+
+            fetch(`/api/search?q=${encodeURIComponent(q)}&min_vf=${min_vf}&min_sa=${min_sa}`)
+                .then(res => res.json())
+                .then(data => {
+                    let listEl = document.getElementById('resultsList');
+                    listEl.innerHTML = '';
+                    if (data.length === 0) {
+                        listEl.innerHTML = '<p style="text-align:center; color:#666;">No structures found.</p>';
+                        return;
+                    }
+                    data.forEach(item => {
+                        let card = document.createElement('div');
+                        card.className = 'result-card';
+                        card.innerHTML = `<strong>${item.id}</strong><br><small>Formula: ${item.formula} | SG: ${item.space_group || 'N/A'}</small><br><small>Void Frac: ${(item.void_fraction*100).toFixed(1)}% | SA: ${item.surface_area_m2g ? item.surface_area_m2g.toFixed(1) : 0} m²/g</small>`;
+                        card.onclick = () => loadStructure(item.id);
+                        listEl.appendChild(card);
+                    });
+                });
+        }
+
+        function loadStructure(id) {
+            document.getElementById('downloadCifBtn').href = `/api/download/cif/${id}`;
+            document.getElementById('downloadCifBtn').style.display = 'inline';
+            document.getElementById('viewerHeader').innerText = `Loading crystal structure for ${id}...`;
+
+            fetch(`/api/structure_data/${id}`)
+                .then(res => res.text())
+                .then(content => {
+                    viewer.clear();
+                    let model = viewer.addModel(content, "cif");
+                    if (model) {
+                        try {
+                            viewer.setUnitCell({i: 1, j: 1, k: 1});
+                        } catch(e) {}
+                    }
+                    viewer.setStyle({}, {
+                        stick: {radius: 0.12, color: 'spectrum'},
+                        sphere: {radius: 0.3, color: 'element'}
+                    });
+                    viewer.zoomTo();
+                    viewer.render();
+                    document.getElementById('viewerHeader').innerText = `Active MOF: ${id}`;
+                })
+                .catch(err => {
+                    document.getElementById('viewerHeader').innerText = `Render Error for ${id}`;
+                });
+        }
+
+        function spinViewer() {
+            if (!spinning) {
+                viewer.spin('y', 1);
+                spinning = true;
+            } else {
+                viewer.spin(false);
+                spinning = false;
+            }
+        }
+
+        function resetViewer() {
+            viewer.zoomTo();
+            viewer.render();
+        }
+    </script>
+</body>
+</html>

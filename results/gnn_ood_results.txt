@@ -1,0 +1,14 @@
+Using device: cuda
+Loading graph shards & filtering to canonical_dedup (127,631)...
+Loaded 127,631 dedup graphs in 25.5s
+
+=== Task 5 3D Crystal-Graph OOD Benchmark (15 epochs) ===
+mofid_core           | cgcnn        | R2= 0.9665 | RMSE= 354.20 | MAE= 238.26
+mofid_core           | gine         | R2= 0.9658 | RMSE= 358.32 | MAE= 234.68
+mofid_core           | transformer  | R2= 0.9611 | RMSE= 382.13 | MAE= 258.93
+topology_OOD         | cgcnn        | R2= 0.9672 | RMSE= 463.49 | MAE= 330.58
+topology_OOD         | gine         | R2= 0.9689 | RMSE= 451.70 | MAE= 327.98
+topology_OOD         | transformer  | R2= 0.9672 | RMSE= 463.65 | MAE= 329.00
+source_hMOF->tobmof  | cgcnn        | R2= 0.2464 | RMSE=1772.32 | MAE=1482.47
+source_hMOF->tobmof  | gine         | R2= 0.4626 | RMSE=1496.67 | MAE=1273.26
+source_hMOF->tobmof  | transformer  | R2= 0.3853 | RMSE=1600.72 | MAE=1319.94

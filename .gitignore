@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.parquet
+*.pt
+*.log
+.env
+nohup.out
+*.swp
