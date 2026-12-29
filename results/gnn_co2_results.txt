@@ -1,0 +1,13 @@
+Using device: cuda
+Labeled CO2 targets available: 114,711
+Loading graph shards & assigning CO2 @ 2.5 bar target...
+Loaded 114,711 CO2-labeled graphs in 30.1s
+
+=== Week 2: 3D Crystal-Graph CO2 @ 2.5 bar Benchmark (15 epochs) ===
+split_group_mofid  | cgcnn  | N_tr= 91732 N_te=22979 | R2= 0.8075 | RMSE= 26.65 | MAE= 18.13 | 363s
+split_group_mofid  | gine   | N_tr= 91732 N_te=22979 | R2= 0.8143 | RMSE= 26.18 | MAE= 17.73 | 109s
+split_ood_topology | cgcnn  | N_tr=107714 N_te= 6997 | R2= 0.6513 | RMSE= 32.67 | MAE= 24.94 | 479s
+split_ood_topology | gine   | N_tr=107714 N_te= 6997 | R2= 0.6838 | RMSE= 31.11 | MAE= 23.52 | 131s
+
+Saved: /home/chem_sanket/denotion-mof/results/gnn_co2_results.csv
+Saved: /home/chem_sanket/denotion-mof/results/gnn_co2_preds.parquet (59,952 rows)

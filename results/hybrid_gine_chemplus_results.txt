@@ -1,0 +1,10 @@
+Using device: cuda
+Loaded Chem+ feature table: 114,711 MOFs x 45 features
+Loaded 114,711 graphs in 27.5s
+
+=== Hybrid 3D GINE + 45-Feature Chem+ Fusion (CO2 @ 2.5 bar, 15 epochs) ===
+split_group_mofid  | hybrid_gine+chem45 | N_tr= 91732 N_te=22979 | R2= 0.9655 | RMSE= 11.28 | MAE=  7.96 | 146s
+split_ood_topology | hybrid_gine+chem45 | N_tr=107714 N_te= 6997 | R2= 0.9051 | RMSE= 17.04 | MAE= 11.70 | 126s
+
+Saved: /home/chem_sanket/denotion-mof/results/hybrid_gine_chemplus_results.csv
+Saved: /home/chem_sanket/denotion-mof/results/hybrid_gine_chemplus_preds.parquet
