@@ -1,0 +1,25 @@
+=== Task 8: Structure-Property Design Rules ===
+Total dataset N = 127631 | Global SA mean = 2952.2, median = 2867.9, P95 = 6123.0 m2/g
+
+[1] Surface Area by Void Fraction Regime:
+             count    mean  median     std
+vf_bin                                    
+(0.0, 0.3]   11139    86.5    26.2   118.5
+(0.3, 0.5]   15298   751.9   716.4   347.8
+(0.5, 0.7]   34400  2078.7  2022.2   735.3
+(0.7, 0.85]  42563  3756.1  3761.1   976.3
+(0.85, 1.0]  24203  5492.3  5265.6  1290.3
+
+[2] Top-5% High-SA MOFs (SA >= 6123.0 m2/g, n=6383):
+    void_fraction median=0.950 vs global=0.712
+    pld median=21.70 A vs global=6.75 A
+    lcd median=29.50 A vs global=8.75 A
+    density median=0.136 g/cm3 vs global=0.757 g/cm3
+    pld/lcd ratio median=0.809 vs global=0.826
+
+[3] Top-5% Tail-Error MOFs (n=6382):
+    void_fraction median=0.759 | pld median=7.75 A | lcd median=9.25 A | density median=0.656 g/cm3
+    True SA median=3431.1 | Abs error mean=754.2 m2/g
+
+[4] Ultra-light Regime (density < 0.5 g/cm3, n=33817):
+    SA mean=5324.3, median=5101.4, max=9810.0 m2/g
