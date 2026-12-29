@@ -220,3 +220,64 @@ def get_cif_file(req: CIFRequest):
             return f"{len(atoms)}\nFallback Extracted Atoms\n" + "\n".join(atoms)
         
         raise HTTPException(status_code=500, detail="Could not parse crystal geometry.")
+
+# === DENOTION v2.0: Inverse MOF Design & Synthesis Methodology Endpoint ===
+import sys
+from pathlib import Path
+from typing import Optional
+from pydantic import BaseModel
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(_ROOT / "scripts"))
+
+_CATALOG_CACHE = None
+
+class RecommendRequest(BaseModel):
+    min_co2: Optional[float] = None
+    min_gsa: Optional[float] = None
+    max_gsa: Optional[float] = None
+    min_pld: Optional[float] = None
+    max_pld: Optional[float] = None
+    min_lcd: Optional[float] = None
+    max_lcd: Optional[float] = None
+    min_vf: Optional[float] = None
+    max_vf: Optional[float] = None
+    min_density: Optional[float] = 0.5
+    metals: Optional[str] = None
+    exclude_metals: Optional[str] = "Cd,Pb,U"
+    require_fg: Optional[str] = None
+    max_uncertainty: Optional[float] = None
+    w_co2: float = 0.6
+    w_gsa: float = 0.4
+    top_k: int = 5
+
+@app.post("/recommend")
+def recommend_mofs(req: RecommendRequest):
+    """Inverse-design endpoint: target requirements -> ranked MOFs + synthesis templates."""
+    global _CATALOG_CACHE
+    from recommend_mofs import load_catalog, search_candidates, recommend_synthesis
+    import pandas as pd
+
+    if _CATALOG_CACHE is None:
+        _CATALOG_CACHE = load_catalog()
+
+    hits = search_candidates(req, _CATALOG_CACHE)
+    out = []
+    for rank, (_, r) in enumerate(hits.iterrows(), 1):
+        out.append({
+            "rank": rank,
+            "mof_id": r["mof_id"],
+            "formula": r["formula"],
+            "metals": r["metals_str"],
+            "co2_uptake_2p5bar": round(float(r["co2_uptake_2p5bar"]), 2) if pd.notna(r["co2_uptake_2p5bar"]) else None,
+            "surface_area_m2g": round(float(r["surface_area_m2g"]), 1) if pd.notna(r["surface_area_m2g"]) else None,
+            "pld_A": round(float(r["pld"]), 2),
+            "lcd_A": round(float(r["lcd"]), 2),
+            "void_fraction": round(float(r["void_fraction"]), 3),
+            "density_gcm3": round(float(r["density"]), 3),
+            "desirability": float(r["desirability"]),
+            "uncertainty_std": round(float(r["uncertainty_std"]), 2) if pd.notna(r["uncertainty_std"]) else None,
+            "synthesis_template": recommend_synthesis(r["metals_list"], r),
+        })
+    return {"catalog_size": len(_CATALOG_CACHE), "returned": len(out), "recommendations": out}
