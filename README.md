@@ -12,3 +12,7 @@ Leakage-audited, out-of-distribution (OOD) benchmark comparing tabular (XGBoost/
 
 ## Data Quality Note
 The top-5 tail errors (`hMOF-5056558`, `5056568`, `5056572`, `5056561`, `5056584`) are upstream `hMOF` records with `surface_area_m2g = 0.0` despite `void_fraction = 0.82–0.92` and `PLD = 10.75–19.75 Å` (failed upstream Zeo++ calculations).
+## Citation
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25748411.svg)](https://doi.org/10.5281/zenodo.25748411)
+
+Sherikar, S. P. (2026). *Project DENOTION: Leakage-Audited OOD Benchmarking of Tabular and 3D Crystal-Graph Models for MOF Surface Area* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25748411
