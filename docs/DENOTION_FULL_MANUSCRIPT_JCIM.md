@@ -1,4 +1,4 @@
-# DENOTION: Leakage-Controlled Out-of-Distribution Benchmarking, Multimodal Hybrid Fusion, and Multi-Metal De-Novo Design of Metal–Organic Frameworks
+# DENOTION: Leakage-Controlled OOD Benchmarking and Multi-Metal De-Novo MOF Design
 
 **Sanket P. Sherikar**¹\* *(and co-authors — add full author list, affiliations, and corresponding email before submission)*  
 ¹*Department of Chemistry, Kalaburagi, Karnataka, India*
@@ -11,7 +11,7 @@
 
 ## Abstract
 
-Machine learning (ML) models for metal–organic frameworks (MOFs) routinely report high random-split accuracy on geometric properties such as gravimetric surface area (GSA), yet their generalization to unseen chemical regimes and adsorption targets remains poorly audited. Here, we introduce **DENOTION v3.0**, a leakage-controlled, multi-target benchmark and inverse-design framework spanning **127,631 structurally deduplicated MOFs** (114,711 hMOF and 12,920 ToBMOF; 5,493 near-duplicates removed while preserving 4,879 polymorph buckets). On GSA, a pore-only XGBoost baseline (`void_fraction`, `pld`, `lcd`) retains deceptive apparent accuracy across random (`R² = 0.9060`), grouped (`R² = 0.8949`), unseen-metal (`R² = 0.8700`), and unseen-topology (`R² = 0.9165`) splits, yet collapses on cross-source transfer (`hMOF → ToBMOF`, `R² = 0.2549`, Δ`R² = −0.6511`). Switching to chemistry-driven **CO₂ uptake at 2.5 bar** (114,711 hMOFs; `surface_area_m2g` strictly excluded) exposes severe separation between representations: on unseen-topology out-of-distribution (OOD) splits, pore-only XGBoost (`R² = 0.5982`), 3D CGCNN (`R² = 0.6513`), and 3D GINE (`R² = 0.6838`) trail engineered chemical descriptors (`14-feat` XGBoost: `R² = 0.8656`; `chemplus_45` XGBoost: `R² = 0.8854`), while our **Hybrid 3D GINE + 45-feature Chem+ fusion model** achieves **`R² = 0.9655` (RMSE `11.28`, MAE `7.96`)** on grouped `mofid_core` splits and **`R² = 0.9052` (RMSE `17.03`, MAE `11.70`)** on unseen-topology OOD. Cross-model disagreement correlates strongly with actual OOD error (Spearman `ρ = 0.3358`, vs. `0.0728` for XGBoost-only variance). Finally, we extend DENOTION into an interactive inverse-design platform (`POST /recommend` and `POST /generate`) pairing a balanced multi-metal Genetic Algorithm with chemistry-matched reticular synthesis templates, generating 8 novel blueprints across **Zn, Cu, V, and Zr** (16 unique RDKit-valid linkers) verified absent from the 127,631-MOF catalog.
+Random-split benchmarks on geometric surface area (GSA) routinely inflate apparent machine learning (ML) accuracy for metal–organic frameworks (MOFs) while masking cross-source and chemical generalization failures. We introduce **DENOTION v3.0**, a leakage-controlled framework over **127,631 structurally deduplicated MOFs** (114,711 hMOF, 12,920 ToBMOF; 4,879 polymorph buckets preserved), demonstrating that pore-only GSA models collapse under cross-source transfer (hMOF → ToBMOF, `R² = 0.2549`, Δ`R² = −0.6511`). On *in silico* hMOF CO₂ uptake at 2.5 bar (`surface_area_m2g` excluded), our **Hybrid 3D GINE + 45-feature Chem+ model** reaches `R² = 0.9655` (RMSE `11.28`) on grouped `mofid_core` splits and `R² = 0.9052` (RMSE `17.03`, **51.4% lower RMSE** than pore-only XGBoost) on unseen topologies, significantly outperforming `chemplus_45` XGBoost (`ΔRMSE = −1.7032`, 95% CI `[−2.0388, −1.3708]`, paired Wilcoxon `p = 2.022×10⁻⁸`). Finally, cross-model disagreement tracks unseen-topology error (Spearman `ρ = 0.3358`), and an open FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`) proposes 8 balanced multi-metal (**Zn, Cu, V, Zr**) *in silico* candidate blueprints outside the training catalog awaiting geometric and GCMC validation.
 
 ---
 
@@ -139,6 +139,11 @@ All code, frozen split checksums (`splits_checksums.sha256`), one-command evalua
 
 
 
+
+
+### Statistical Significance (Hybrid GINE + Chem+ 45 vs. XGBoost `chemplus_45`)
+
+Paired bootstrap resampling (10,000 resamples, seed 42) and one-sided paired Wilcoxon signed-rank tests (`|e_Hybrid| < |e_XGBoost|`) confirm that the Hybrid 3D GINE + Chem+ 45 improvement is statistically significant on both splits: on `split_group_mofid` (`N = 22,979`), `ΔRMSE = −1.1060` (95% CI `[−1.2667, −0.9323]`), `ΔMAE = −0.8210` (`[−0.9068, −0.7315]`), `p = 6.321×10⁻⁵⁸`; on `split_ood_topology` (`N = 6,997`), `ΔRMSE = −1.7032` (95% CI `[−2.0388, −1.3708]`), `ΔMAE = −1.1450` (`[−1.3782, −0.9185]`), `p = 2.022×10⁻⁸`.
 
 ## Figures
 

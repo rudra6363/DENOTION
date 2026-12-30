@@ -1,0 +1,16 @@
+Paired Statistical Significance: Hybrid 3D GINE + Chem+ 45 vs. XGBoost (chemplus_45)
+Method: 10,000-resample paired bootstrap (seed=42) & one-sided paired Wilcoxon signed-rank test (|e_Hyb| < |e_XGB|)
+
+[split_group_mofid] N=22979
+  Hybrid  : R2=0.9655 | RMSE=11.2783 | MAE=7.9622
+  XGBoost : R2=0.9584 | RMSE=12.3832 | MAE=8.7827
+  Delta RMSE (Hyb - XGB): -1.1060 (95% CI [-1.2667, -0.9323])
+  Delta MAE  (Hyb - XGB): -0.8210 (95% CI [-0.9068, -0.7315])
+  Paired Wilcoxon: W=115924274.0, p=6.321e-58
+
+[split_ood_topology] N=6997
+  Hybrid  : R2=0.9052 | RMSE=17.0300 | MAE=11.6966
+  XGBoost : R2=0.8854 | RMSE=18.7316 | MAE=12.8408
+  Delta RMSE (Hyb - XGB): -1.7032 (95% CI [-2.0388, -1.3708])
+  Delta MAE  (Hyb - XGB): -1.1450 (95% CI [-1.3782, -0.9185])
+  Paired Wilcoxon: W=11313756.5, p=2.022e-08
