@@ -281,3 +281,160 @@ def recommend_mofs(req: RecommendRequest):
             "synthesis_template": recommend_synthesis(r["metals_list"], r),
         })
     return {"catalog_size": len(_CATALOG_CACHE), "returned": len(out), "recommendations": out}
+
+# === DENOTION v3.0: Conditional De-Novo GA MOF Generation Endpoint ===
+_DENOVO_CACHE = None
+
+class GenerateRequest(BaseModel):
+    target_co2: Optional[float] = None
+    min_pld: float = 4.0
+    max_pld: float = 14.0
+    min_vf: float = 0.55
+    max_vf: float = 0.86
+    min_density: float = 0.50
+    max_density: float = 1.20
+    metals: str = "Zn,Cu,V,Zr"
+    pop_size: int = 160
+    generations: int = 12
+    top_k: int = 8
+    seed: int = 42
+
+@app.post("/generate")
+def generate_denovo_mofs(req: GenerateRequest):
+    """De-novo generative endpoint: evolves novel MOF blueprints outside the 127,631-MOF catalog."""
+    global _DENOVO_CACHE
+    import random
+    import numpy as np
+    import pandas as pd
+    import denovo_ga_mofs as dga
+
+    if _DENOVO_CACHE is None:
+        df = pd.read_parquet(dga.DEDUP_CO2_PATH)
+        all_metals = {m.strip() for m in "Zn,Cu,Fe,Al,Mg,Zr,Co,Ni,Cr,V,Mn,Ti,Ca,Sc,In,Ga,Mo,Hf,Y,La,Ce,Cd,Ag,Ba,Sr,W".split(",")}
+        _DENOVO_CACHE = dga.build_library_and_train(df, all_metals)
+
+    model, existing_sigs, all_nodes, linkers, topos = _DENOVO_CACHE
+    allowed = {m.strip() for m in req.metals.split(",") if m.strip()}
+    nodes = [nd for nd in all_nodes if set(dga.extract_metal_elems(nd)).issubset(allowed)]
+    if not nodes:
+        raise HTTPException(status_code=400, detail=f"No clean SBUs available for metals={sorted(allowed)}. Try Zn,Cu,V,Zr.")
+
+    rng = random.Random(req.seed)
+    np.random.seed(req.seed)
+
+    def random_ind():
+        lks = sorted(rng.sample(linkers, rng.choice([2, 3])))
+        pld = round(rng.uniform(req.min_pld, req.max_pld), 2)
+        return {
+            "node": rng.choice(nodes), "linkers": lks, "topo": rng.choice(topos),
+            "pld": pld, "lcd": round(min(30.0, pld + rng.uniform(1.0, 6.0)), 2),
+            "vf": round(rng.uniform(req.min_vf, req.max_vf), 3),
+            "density": round(rng.uniform(req.min_density, req.max_density), 3),
+        }
+
+    def mutate(ind):
+        c = {"node": ind["node"], "linkers": list(ind["linkers"]), "topo": ind["topo"],
+             "pld": ind["pld"], "lcd": ind["lcd"], "vf": ind["vf"], "density": ind["density"]}
+        op = rng.random()
+        if op < 0.35:
+            c["linkers"][rng.randrange(len(c["linkers"]))] = rng.choice(linkers)
+            c["linkers"] = sorted(set(c["linkers"]))
+            if len(c["linkers"]) < 2:
+                c["linkers"].append(rng.choice(linkers))
+        elif op < 0.55:
+            c["node"] = rng.choice(nodes)
+        elif op < 0.70:
+            c["topo"] = rng.choice(topos)
+        else:
+            c["pld"] = round(float(np.clip(c["pld"] + rng.uniform(-1.5, 1.5), req.min_pld, req.max_pld)), 2)
+            c["lcd"] = round(float(np.clip(c["pld"] + rng.uniform(1.0, 5.5), c["pld"] + 0.5, 30.0)), 2)
+            c["vf"] = round(float(np.clip(c["vf"] + rng.uniform(-0.08, 0.08), req.min_vf, req.max_vf)), 3)
+            c["density"] = round(float(np.clip(c["density"] + rng.uniform(-0.12, 0.12), req.min_density, req.max_density)), 3)
+        return c
+
+    def crossover(a, b):
+        lks = sorted(set([rng.choice(a["linkers"]), rng.choice(b["linkers"])]))
+        if len(lks) < 2:
+            lks.append(rng.choice(linkers))
+        return {
+            "node": rng.choice([a["node"], b["node"]]), "linkers": lks,
+            "topo": rng.choice([a["topo"], b["topo"]]),
+            "pld": round(0.5 * (a["pld"] + b["pld"]), 2),
+            "lcd": round(0.5 * (a["lcd"] + b["lcd"]), 2),
+            "vf": round(0.5 * (a["vf"] + b["vf"]), 3),
+            "density": round(0.5 * (a["density"] + b["density"]), 3),
+        }
+
+    pop = [random_ind() for _ in range(req.pop_size)]
+    best_ever = {}
+    for _ in range(req.generations):
+        feats, valid = [], []
+        for ind in pop:
+            if dga.sig_of(ind["node"], ind["linkers"]) in existing_sigs:
+                continue
+            f = dga.featurize_candidate(ind["node"], ind["linkers"], ind["vf"], ind["pld"], ind["lcd"], ind["density"])
+            if f is not None:
+                feats.append(f)
+                valid.append(ind)
+        if not valid:
+            break
+        preds = model.predict(pd.DataFrame(feats)[dga.FEATS])
+        scored = []
+        for ind, pred, f in zip(valid, preds, feats):
+            pred = float(pred)
+            fit = -abs(pred - req.target_co2) if req.target_co2 is not None else pred
+            scored.append((fit, pred, ind, f))
+        scored.sort(key=lambda x: -x[0])
+        for fit, pred, ind, f in scored[:120]:
+            s = dga.sig_of(ind["node"], ind["linkers"])
+            if s not in best_ever or fit > best_ever[s][0]:
+                best_ever[s] = (fit, pred, ind, f)
+        top = scored[:max(20, req.pop_size // 5)]
+        next_pop = [x[2] for x in top[:15]]
+        while len(next_pop) < req.pop_size:
+            if rng.random() < 0.5:
+                next_pop.append(mutate(rng.choice(top)[2]))
+            else:
+                next_pop.append(mutate(crossover(rng.choice(top)[2], rng.choice(top)[2])))
+        pop = next_pop
+
+    pool_ranked = sorted(best_ever.values(), key=lambda x: -x[0])
+    ranked, used_linkers, used_metals = [], set(), set()
+    for item in pool_ranked:
+        ms = tuple(sorted(set(dga.extract_metal_elems(item[2]["node"]))))
+        lks = set(item[2]["linkers"])
+        if not ms or ms[0] in used_metals or (lks & used_linkers):
+            continue
+        ranked.append(item)
+        used_metals.add(ms[0])
+        used_linkers.update(lks)
+        if len(ranked) >= req.top_k:
+            break
+    if len(ranked) < req.top_k:
+        for item in pool_ranked:
+            lks = set(item[2]["linkers"])
+            if lks & used_linkers:
+                continue
+            ranked.append(item)
+            used_linkers.update(lks)
+            if len(ranked) >= req.top_k:
+                break
+
+    out = []
+    for rank, (_, pred, ind, f) in enumerate(ranked, 1):
+        out.append({
+            "rank": rank,
+            "novel_mofid": ".".join(ind["linkers"] + [ind["node"]]) + f" MOFid-v1.{ind['topo']}",
+            "metals": ",".join(sorted(set(dga.extract_metal_elems(ind["node"])))),
+            "metal_node_sbu": ind["node"],
+            "linkers": ind["linkers"],
+            "topology": ind["topo"],
+            "pred_co2_2p5bar": round(pred, 2),
+            "target_vf": ind["vf"],
+            "target_pld_A": ind["pld"],
+            "target_lcd_A": ind["lcd"],
+            "target_density_gcm3": ind["density"],
+            "fg_halogen": int(f["fg_halogen"]),
+            "in_catalog": False,
+        })
+    return {"returned": len(out), "allowed_metals": sorted(allowed), "generated_mofs": out}
