@@ -7,7 +7,7 @@
 
 **Target Journal:** ACS *Journal of Chemical Information and Modeling (JCIM)*  
 **Repository & Release:** `https://github.com/rudra6363/DENOTION` (`v3.0.1` release; ACS JCIM submission snapshot)  
-**Archive DOI:** `10.5281/zenodo.25753219`
+**Archive DOI:** `10.5281/zenodo.25801942`
 
 ---
 
@@ -139,7 +139,7 @@ We present **DENOTION v3.0**, demonstrating that geometry-dominated GSA benchmar
 
 ## Data and Software Availability
 
-All code, frozen split checksums (`splits_checksums.sha256`), one-command evaluator (`evaluate_denotion.py`), SHA-256-verified Hybrid 3D GINE checkpoints (`models/SHA256SUMS.txt`), provenance logs (`docs/DATA_PROVENANCE.md`, `docs/DEDUPLICATION_TOLERANCE_LOG.md`), figures, and the containerized FastAPI/3Dmol.js portal (`portal/`, `docker/Dockerfile`) are publicly available at `https://github.com/rudra6363/DENOTION` (release `v3.0.1`) and archived on Zenodo (DOI: `10.5281/zenodo.25753219`).
+All code, frozen split checksums (`splits_checksums.sha256`), one-command evaluator (`evaluate_denotion.py`), SHA-256-verified Hybrid 3D GINE checkpoints (`models/SHA256SUMS.txt`), provenance logs (`docs/DATA_PROVENANCE.md`, `docs/DEDUPLICATION_TOLERANCE_LOG.md`), figures, and the containerized FastAPI/3Dmol.js portal (`portal/`, `docker/Dockerfile`) are publicly available at `https://github.com/rudra6363/DENOTION` (release `v3.0.1`) and archived on Zenodo (DOI: `10.5281/zenodo.25801942`).
 
 ---
 
@@ -211,7 +211,7 @@ Doubling training from 15 to 30 epochs (`results/gnn_co2_results_30ep.csv`) impr
 
 ## Data and Software Availability
 
-All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE + Chem+ 45 `.pt` checkpoints and two XGBoost `chemplus_45` `.json` checkpoints), split definitions, result CSV/Parquet files, FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`), and figures are publicly available at `https://github.com/rudra6363/DENOTION` (Release `v3.0.1`) and archived on Zenodo under DOI `10.5281/zenodo.25753219`. Upstream data provenance and deduplication tolerances are documented in `docs/DATA_PROVENANCE.md` and `docs/DEDUPLICATION_TOLERANCE_LOG.md`.
+All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE + Chem+ 45 `.pt` checkpoints and two XGBoost `chemplus_45` `.json` checkpoints), split definitions, result CSV/Parquet files, FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`), and figures are publicly available at `https://github.com/rudra6363/DENOTION` (Release `v3.0.1`) and archived on Zenodo under DOI `10.5281/zenodo.25801942`. Upstream data provenance and deduplication tolerances are documented in `docs/DATA_PROVENANCE.md` and `docs/DEDUPLICATION_TOLERANCE_LOG.md`.
 
 ## Author Notes & AI-Use Disclosure
 
