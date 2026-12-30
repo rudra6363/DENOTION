@@ -1,7 +1,9 @@
 # DENOTION: Leakage-Controlled OOD Benchmarking and Multi-Metal De-Novo MOF Design
 
-**Sanket P. Sherikar**¹\* *(and co-authors — add full author list, affiliations, and corresponding email before submission)*  
-¹*Department of Chemistry, Kalaburagi, Karnataka, India*
+**Sanket P. Sherikar**¹ ([ORCID: 0009-0009-3321-8181](https://orcid.org/0009-0009-3321-8181)), **Sanket Gaikwad**¹, **Raghavaiah Pallepogu**¹\* ([ORCID: 0000-0002-1560-8356](https://orcid.org/0000-0002-1560-8356))  
+¹*Department of Chemistry, Central University of Karnataka (CUK), Kadaganchi, Kalaburagi, Karnataka, India*  
+\*Corresponding author email: `[add Dr. Raghavaiah Pallepogu's institutional email before upload]`
+
 
 **Target Journal:** ACS *Journal of Chemical Information and Modeling (JCIM)*  
 **Repository & Release:** `https://github.com/rudra6363/DENOTION` (`v3.0.0`, commit `984c198`)  
@@ -189,9 +191,9 @@ All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE
 
 ## Author Notes & AI-Use Disclosure
 
-- **Author List / Affiliations / ORCIDs:** Complete all co-author names, institutional affiliations, ORCIDs, and corresponding author email(s) prior to portal submission.
-- **CRediT / Funding / Conflicts:** Add funding acknowledgments and competing financial interest statement (e.g., "The authors declare no competing financial interest.").
-- **AI-Assistance Disclosure (ACS Policy):** *Add brief statement disclosing any AI-assisted language/code editing tools used during preparation; AI tools are not listed as authors.*
+- **Authors & Affiliation:** Sanket P. Sherikar¹ (`https://orcid.org/0009-0009-3321-8181`), Sanket Gaikwad¹, Raghavaiah Pallepogu¹\* (`https://orcid.org/0000-0002-1560-8356`; faculty supervisor & corresponding author) — Department of Chemistry, Central University of Karnataka (CUK), Kadaganchi, Kalaburagi, Karnataka, India.
+- **Competing Interests:** The authors declare no competing financial interest.
+- **AI-Assistance Disclosure (ACS Policy):** *Briefly note any AI-assisted coding/language-editing tools used during manuscript preparation; AI tools do not qualify as authors.*
 
 ## Graphic Alt-Text Descriptions (ACS JCIM, ≤ 500 chars)
 
