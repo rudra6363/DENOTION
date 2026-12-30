@@ -1,14 +1,14 @@
 [
   {
     "rank": 1,
-    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Cu][Cu] MOFid-v1.tbo.cat0",
+    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Cu][Cu] MOFid-v1.dia.cat0",
     "metals": "Cu",
     "metal_node_sbu": "[Cu][Cu]",
     "linkers": [
       "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
       "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
     ],
-    "topology": "tbo.cat0",
+    "topology": "dia.cat0",
     "pred_co2_2p5bar": 382.02,
     "target_vf": 0.86,
     "target_pld_A": 5.54,
@@ -20,76 +20,76 @@
   },
   {
     "rank": 2,
-    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Cu][CuH] MOFid-v1.UNKNOWN.cat0",
+    "novel_mofid": "CCC1Cc2c1c(ccc2C(=O)[O-])C(=O)[O-].CCCOc1cc(ccc1C#N)C#N.[Cu][Cu] MOFid-v1.dia.cat1",
     "metals": "Cu",
-    "metal_node_sbu": "[Cu][CuH]",
+    "metal_node_sbu": "[Cu][Cu]",
     "linkers": [
-      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
-      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+      "CCC1Cc2c1c(ccc2C(=O)[O-])C(=O)[O-]",
+      "CCCOc1cc(ccc1C#N)C#N"
     ],
-    "topology": "UNKNOWN.cat0",
-    "pred_co2_2p5bar": 378.22,
+    "topology": "dia.cat1",
+    "pred_co2_2p5bar": 335.8,
     "target_vf": 0.86,
     "target_pld_A": 4.0,
-    "target_lcd_A": 6.24,
-    "target_density_gcm3": 0.614,
+    "target_lcd_A": 5.83,
+    "target_density_gcm3": 0.817,
     "fg_halogen": 0,
     "fg_carbonyl": 2,
     "in_catalog": false
   },
   {
     "rank": 3,
-    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].F[Zn][O]([Zn])([Zn])[Zn] MOFid-v1.dia.cat0",
+    "novel_mofid": "CCCC12C3C4(C2(C2(C1(C3(C42CCC)C#CC(=O)[O-])CCC)CCC)C#CC(=O)[O-])CCC.c1ncc2c(c1)cncc2.[Zn] MOFid-v1.pcu.cat2",
     "metals": "Zn",
-    "metal_node_sbu": "F[Zn][O]([Zn])([Zn])[Zn]",
+    "metal_node_sbu": "[Zn]",
     "linkers": [
-      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
-      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+      "CCCC12C3C4(C2(C2(C1(C3(C42CCC)C#CC(=O)[O-])CCC)CCC)C#CC(=O)[O-])CCC",
+      "c1ncc2c(c1)cncc2"
     ],
-    "topology": "dia.cat0",
-    "pred_co2_2p5bar": 377.69,
-    "target_vf": 0.86,
-    "target_pld_A": 4.2,
-    "target_lcd_A": 7.0,
-    "target_density_gcm3": 0.657,
+    "topology": "pcu.cat2",
+    "pred_co2_2p5bar": 295.99,
+    "target_vf": 0.804,
+    "target_pld_A": 4.52,
+    "target_lcd_A": 8.16,
+    "target_density_gcm3": 0.906,
     "fg_halogen": 0,
     "fg_carbonyl": 2,
     "in_catalog": false
   },
   {
     "rank": 4,
-    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Zn][O]([Zn])([Zn])[Zn] MOFid-v1.pcu.cat2",
+    "novel_mofid": "CCC12C3C4C2(C2(C1C3(C42CC)C(=O)[O-])CC)C(=O)[O-].N=C(C#N)C=N.[Zn] MOFid-v1.dia.cat0",
     "metals": "Zn",
-    "metal_node_sbu": "[Zn][O]([Zn])([Zn])[Zn]",
+    "metal_node_sbu": "[Zn]",
     "linkers": [
-      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
-      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+      "CCC12C3C4C2(C2(C1C3(C42CC)C(=O)[O-])CC)C(=O)[O-]",
+      "N=C(C#N)C=N"
     ],
-    "topology": "pcu.cat2",
-    "pred_co2_2p5bar": 377.38,
-    "target_vf": 0.86,
-    "target_pld_A": 4.0,
-    "target_lcd_A": 6.71,
-    "target_density_gcm3": 0.647,
+    "topology": "dia.cat0",
+    "pred_co2_2p5bar": 292.7,
+    "target_vf": 0.859,
+    "target_pld_A": 4.17,
+    "target_lcd_A": 7.84,
+    "target_density_gcm3": 0.701,
     "fg_halogen": 0,
     "fg_carbonyl": 2,
     "in_catalog": false
   },
   {
     "rank": 5,
-    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Zn] MOFid-v1.pcu.cat2",
+    "novel_mofid": "CCCC12C3C4C1(C(=O)[O-])C1C2(C3(C41)C(=O)[O-])CCC.N#CC(=C(C#N)C)C.[Zn][O]([Zn])([Zn])[Zn] MOFid-v1.pcu.cat2",
     "metals": "Zn",
-    "metal_node_sbu": "[Zn]",
+    "metal_node_sbu": "[Zn][O]([Zn])([Zn])[Zn]",
     "linkers": [
-      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
-      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+      "CCCC12C3C4C1(C(=O)[O-])C1C2(C3(C41)C(=O)[O-])CCC",
+      "N#CC(=C(C#N)C)C"
     ],
     "topology": "pcu.cat2",
-    "pred_co2_2p5bar": 377.38,
-    "target_vf": 0.86,
-    "target_pld_A": 4.0,
-    "target_lcd_A": 6.71,
-    "target_density_gcm3": 0.647,
+    "pred_co2_2p5bar": 285.05,
+    "target_vf": 0.785,
+    "target_pld_A": 5.19,
+    "target_lcd_A": 7.46,
+    "target_density_gcm3": 0.781,
     "fg_halogen": 0,
     "fg_carbonyl": 2,
     "in_catalog": false

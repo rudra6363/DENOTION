@@ -144,7 +144,7 @@ def build_library_and_train(df, allowed_metals, max_train=114711):
     # Filter linker pool to RDKit-valid top building blocks for fast clean evolution
     valid_linkers = [lk for lk, _ in sorted(linker_pool.items(), key=lambda kv: -kv[1])[:1000] if len(lk) >= 8 and ("C(=O)" in lk or "C#N" in lk or "n" in lk) and Chem.MolFromSmiles(lk) is not None]
     valid_nodes = [nd for nd, _ in sorted(node_pool.items(), key=lambda kv: -kv[1]) if len(nd) <= 35][:25]
-    valid_topos = [tp for tp, _ in sorted(topo_pool.items(), key=lambda kv: -kv[1]) if "ERROR" not in tp.upper()][:10]
+    valid_topos = [tp for tp, _ in sorted(topo_pool.items(), key=lambda kv: -kv[1]) if "ERROR" not in tp.upper() and "UNKNOWN" not in tp.upper()][:10]
 
     model = XGBRegressor(
         n_estimators=500, max_depth=7, learning_rate=0.05,
@@ -257,7 +257,7 @@ def main():
     print(f"\n=== Evolving De-Novo MOFs ({args.generations} generations, pop={args.pop_size}) ===")
     for gen in range(1, args.generations + 1):
         scored = score_pop(pop)
-        for fit, pred, ind, f in scored[:40]:
+        for fit, pred, ind, f in scored[:120]:
             s = sig_of(ind["node"], ind["linkers"])
             if s not in best_ever or fit > best_ever[s][0]:
                 best_ever[s] = (fit, pred, ind, f)
@@ -272,7 +272,16 @@ def main():
                 next_pop.append(mutate(crossover(rng.choice(top)[2], rng.choice(top)[2])))
         pop = next_pop
 
-    ranked = sorted(best_ever.values(), key=lambda x: -x[0])[:args.top_k]
+    pool_ranked = sorted(best_ever.values(), key=lambda x: -x[0])
+    ranked, used_linkers = [], set()
+    for item in pool_ranked:
+        lks = set(item[2]["linkers"])
+        if lks & used_linkers:
+            continue
+        ranked.append(item)
+        used_linkers.update(lks)
+        if len(ranked) >= args.top_k:
+            break
     out_recs = []
     print(f"\n=== Top {len(ranked)} NOVEL De-Novo MOF Blueprints (Verified NOT in 127,631-MOF Catalog) ===")
     for rank, (fit, pred, ind, f) in enumerate(ranked, 1):
