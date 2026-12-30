@@ -143,7 +143,18 @@ def build_library_and_train(df, allowed_metals, max_train=114711):
 
     # Filter linker pool to RDKit-valid top building blocks for fast clean evolution
     valid_linkers = [lk for lk, _ in sorted(linker_pool.items(), key=lambda kv: -kv[1])[:1000] if len(lk) >= 8 and ("C(=O)" in lk or "C#N" in lk or "n" in lk) and Chem.MolFromSmiles(lk) is not None]
-    valid_nodes = [nd for nd, _ in sorted(node_pool.items(), key=lambda kv: -kv[1]) if len(nd) <= 35][:25]
+    clean_nodes = [(nd, cnt) for nd, cnt in sorted(node_pool.items(), key=lambda kv: -kv[1]) if len(nd) <= 35]
+    # Balance pool: keep up to 4 clean SBUs per metal so rare metals stay active in evolution
+    per_m_cnt, valid_nodes = {}, []
+    for nd, cnt in clean_nodes:
+        ms = tuple(sorted(set(extract_metal_elems(nd))))
+        if not ms:
+            continue
+        k = ms[0]
+        if per_m_cnt.get(k, 0) < 4:
+            valid_nodes.append(nd)
+            per_m_cnt[k] = per_m_cnt.get(k, 0) + 1
+    print("Clean SBU pool by metal:", dict(sorted(per_m_cnt.items())))
     valid_topos = [tp for tp, _ in sorted(topo_pool.items(), key=lambda kv: -kv[1]) if "ERROR" not in tp.upper() and "UNKNOWN" not in tp.upper()][:10]
 
     model = XGBRegressor(
@@ -167,7 +178,7 @@ def main():
     p.add_argument("--max-vf", type=float, default=0.86)
     p.add_argument("--min-density", type=float, default=0.50)
     p.add_argument("--max-density", type=float, default=1.20)
-    p.add_argument("--metals", type=str, default="Zn,Cu,Fe,Al,Mg,Zr,Co,Ni")
+    p.add_argument("--metals", type=str, default="Zn,Cu,Fe,Al,Mg,Zr,Co,Ni,Cr,V,Mn,Ti,Ca,Sc,In,Ga,Mo,Hf,Y,La,Ce,Cd,Ag,Ba,Sr,W")
     p.add_argument("--pop-size", type=int, default=160)
     p.add_argument("--generations", type=int, default=15)
     p.add_argument("--top-k", type=int, default=10)
@@ -273,15 +284,28 @@ def main():
         pop = next_pop
 
     pool_ranked = sorted(best_ever.values(), key=lambda x: -x[0])
-    ranked, used_linkers = [], set()
+    ranked, used_linkers, used_metals = [], set(), set()
+    # Pass 1: strictly 1 novel candidate per unique metal + zero duplicate linkers
     for item in pool_ranked:
+        ms = tuple(sorted(set(extract_metal_elems(item[2]["node"]))))
         lks = set(item[2]["linkers"])
-        if lks & used_linkers:
+        if not ms or ms[0] in used_metals or (lks & used_linkers):
             continue
         ranked.append(item)
+        used_metals.add(ms[0])
         used_linkers.update(lks)
         if len(ranked) >= args.top_k:
             break
+    # Pass 2: fill remaining slots with unique linkers if fewer than top_k metals exist
+    if len(ranked) < args.top_k:
+        for item in pool_ranked:
+            lks = set(item[2]["linkers"])
+            if lks & used_linkers:
+                continue
+            ranked.append(item)
+            used_linkers.update(lks)
+            if len(ranked) >= args.top_k:
+                break
     out_recs = []
     print(f"\n=== Top {len(ranked)} NOVEL De-Novo MOF Blueprints (Verified NOT in 127,631-MOF Catalog) ===")
     for rank, (fit, pred, ind, f) in enumerate(ranked, 1):
