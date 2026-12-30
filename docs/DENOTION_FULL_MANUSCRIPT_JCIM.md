@@ -6,7 +6,7 @@
 
 
 **Target Journal:** ACS *Journal of Chemical Information and Modeling (JCIM)*  
-**Repository & Release:** `https://github.com/rudra6363/DENOTION` (`v3.0.0` release; revised `main` branch)  
+**Repository & Release:** `https://github.com/rudra6363/DENOTION` (`v3.0.1` release; ACS JCIM submission snapshot)  
 **Archive DOI:** `10.5281/zenodo.25753219`
 
 ---
@@ -139,7 +139,7 @@ We present **DENOTION v3.0**, demonstrating that geometry-dominated GSA benchmar
 
 ## Data and Software Availability
 
-All code, frozen split checksums (`splits_checksums.sha256`), one-command evaluator (`evaluate_denotion.py`), SHA-256-verified Hybrid 3D GINE checkpoints (`models/SHA256SUMS.txt`), provenance logs (`docs/DATA_PROVENANCE.md`, `docs/DEDUPLICATION_TOLERANCE_LOG.md`), figures, and the containerized FastAPI/3Dmol.js portal (`portal/`, `docker/Dockerfile`) are publicly available at `https://github.com/rudra6363/DENOTION` (release `v3.0.0`, commit `984c198`) and archived on Zenodo (DOI: `10.5281/zenodo.25753219`).
+All code, frozen split checksums (`splits_checksums.sha256`), one-command evaluator (`evaluate_denotion.py`), SHA-256-verified Hybrid 3D GINE checkpoints (`models/SHA256SUMS.txt`), provenance logs (`docs/DATA_PROVENANCE.md`, `docs/DEDUPLICATION_TOLERANCE_LOG.md`), figures, and the containerized FastAPI/3Dmol.js portal (`portal/`, `docker/Dockerfile`) are publicly available at `https://github.com/rudra6363/DENOTION` (release `v3.0.1`) and archived on Zenodo (DOI: `10.5281/zenodo.25753219`).
 
 ---
 
@@ -171,7 +171,7 @@ Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid b
 
 ### Zero-Shot Hypothetical-to-Experimental Transfer (hMOF → CoRE MOF 2019)
 
-To test external geometric transfer beyond hypothetical libraries, we trained a pore-only XGBoost regressor (`void_fraction`, `pld`, `lcd`) strictly on hMOF (`N_train = 168,256` rows from the merged master table; zero CoRE MOF exposure) and evaluated it zero-shot on the public experimental **CoRE MOF 2019 ASR** descriptor table (`2019-11-01-ASR-public_12020.csv`, Zenodo record `7691378`, `N_test = 12,020`). Despite a large distribution shift (`hMOF` mean/median `2673.3 / 2509.2 m²/g` vs. CoRE MOF 2019 `1099.0 / 806.8 m²/g`), the model retained **`R² = 0.8796`**, **`RMSE = 402.94 m²/g`**, **`MAE = 285.80 m²/g`**, and **`Spearman ρ = 0.9205`** (`p < 1×10⁻³⁰⁰`; `results/coremof_zero_shot_gsa.csv`). This sharp contrast with `hMOF → ToBMOF` (`R² = 0.2549`) confirms that geometric source-shift failure is strongly library-specific rather than universal on experimental pore distributions.
+To test external geometric transfer beyond hypothetical libraries without duplicate inflation, we trained pore-only XGBoost regressors (`void_fraction`, `pld`, `lcd`) strictly on deduplicated training sets (`canonical_dedup.parquet`; zero CoRE MOF exposure) and evaluated them zero-shot on the public experimental **CoRE MOF 2019 ASR** descriptor table (`2019-11-01-ASR-public_12020.csv`, `N_test = 12,020`; `results/coremof_zero_shot_gsa_dedup.csv`). Trained on `hMOF_dedup_only` (`N_train = 114,711`), the model achieved **`R² = 0.6796`**, **`RMSE = 657.24 m²/g`**, **`MAE = 523.40 m²/g`**, and **`Spearman ρ = 0.8919`**. Adding deduplicated ToBMOF (`hMOF_plus_ToBMOF_dedup`, `N_train = 127,631`) *improved* zero-shot transfer to **`R² = 0.7370`**, **`RMSE = 595.40 m²/g`** (`−9.41%` / `−61.84 m²/g`), **`MAE = 478.59 m²/g`**, and **`Spearman ρ = 0.8883`**. (An earlier exploratory run on the un-deduplicated `N_train = 168,256` merged table yielded `R² = 0.8796` and is superseded here by the strictly deduplicated ablation.) This contrast with `hMOF → ToBMOF` (`R² = 0.2549`) confirms that geometric source-shift failure is library-specific and that diverse hypothetical training libraries aid transfer to experimental pore distributions.
 
 
 ### Split Conformal Uncertainty Calibration (Nominal 90% Coverage)
@@ -203,7 +203,7 @@ Doubling training from 15 to 30 epochs (`results/gnn_co2_results_30ep.csv`) impr
 ![Figure 3: De-novo GA convergence and balanced multi-metal candidates](../figures/fig3_denovo_ga_and_multimetal.png)
 *Figure 3. Fifteen-generation genetic algorithm convergence curve and balanced multi-metal (Zn, Cu, V, Zr) in silico candidate set proposed outside the 127,631-MOF catalog.*
 
-![Figure S1: Parity plot](../figures/task6_parity.png)
+[../figures/task6_parity.png]
 *Figure S1. Parity plot comparing predicted versus reference target values across grouped/OOD evaluation splits.*
 
 ![Figure S2: SHAP feature attribution summary](../figures/task7_shap_summary.png)
@@ -211,7 +211,7 @@ Doubling training from 15 to 30 epochs (`results/gnn_co2_results_30ep.csv`) impr
 
 ## Data and Software Availability
 
-All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE + Chem+ 45 `.pt` checkpoints and two XGBoost `chemplus_45` `.json` checkpoints), split definitions, result CSV/Parquet files, FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`), and figures are publicly available at `https://github.com/rudra6363/DENOTION` (Release `v3.0.0`) and archived on Zenodo under DOI `10.5281/zenodo.25753219`. Upstream data provenance and deduplication tolerances are documented in `docs/DATA_PROVENANCE.md` and `docs/DEDUPLICATION_TOLERANCE_LOG.md`.
+All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE + Chem+ 45 `.pt` checkpoints and two XGBoost `chemplus_45` `.json` checkpoints), split definitions, result CSV/Parquet files, FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`), and figures are publicly available at `https://github.com/rudra6363/DENOTION` (Release `v3.0.1`) and archived on Zenodo under DOI `10.5281/zenodo.25753219`. Upstream data provenance and deduplication tolerances are documented in `docs/DATA_PROVENANCE.md` and `docs/DEDUPLICATION_TOLERANCE_LOG.md`.
 
 ## Author Notes & AI-Use Disclosure
 
@@ -241,3 +241,7 @@ All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE
 8. Ong, S. P.; Richards, W. D.; Jain, A.; Hautier, G.; Kocher, M.; Cholia, S.; Gunter, D.; Chevrier, V. L.; Persson, K. A.; Ceder, G. Python Materials Genomics (pymatgen): A Robust, Open-Source Python Library for Materials Analysis. *Comput. Mater. Sci.* **2013**, *68*, 314–319. DOI: `10.1016/j.commatsci.2012.10.028`.
 9. Landrum, G. RDKit: Open-Source Cheminformatics Software, version `2026.03.1`. `https://www.rdkit.org`.
 10. Lundberg, S. M.; Lee, S.-I. A Unified Approach to Interpreting Model Predictions. *Advances in Neural Information Processing Systems (NeurIPS)* **2017**, *30* (`arXiv:1705.07874`). DOI: `10.48550/arXiv.1705.07874`.
+
+## For Table of Contents Only
+
+[../figures/toc_graphic.png]
