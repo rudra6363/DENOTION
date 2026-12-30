@@ -1,10 +1,8 @@
 cff-version: 1.2.0
-title: "Project DENOTION: Leakage-Audited OOD Benchmarking of Tabular and 3D Crystal-Graph Models for MOF Surface Area"
+title: "Project DENOTION: Leakage-Audited Benchmarking and Screening of MOFs for Surface Area and CO2 Uptake"
 message: "If you use this code or split definitions, please cite it as below."
 authors:
   - family-names: "Sherikar"
     given-names: "Sanket P."
-version: "1.0.0"
-date-released: "2026-12-29"
-doi: "10.5281/zenodo.25748411"
-url: "https://doi.org/10.5281/zenodo.25748411"
+version: "2.0.0-alpha.1"
+date-released: "2026-12-30"
