@@ -17,6 +17,8 @@ Random-split benchmarks on geometric surface area (GSA) routinely inflate appare
 
 ---
 
+> **Target unit verification (raw `hMOF-10`, isotherm `5105131`):** `co2_uptake_2p5bar` is simulated CO₂ uptake in **`cm³(STP)/g`** at **2.5 bar and 298 K** (`UFF` framework / `TraPPE` CO₂ force field; `mofdb_version: dc8a0295db`; DOI `10.1039/C2EE23201D`).
+
 ## 1. Introduction
 
 Metal–organic frameworks (MOFs) combine inorganic secondary building units (SBUs) and organic linkers into modular, crystalline porous networks suited for carbon capture, gas storage, and chemical separations. High-throughput computational libraries such as hMOF and ToBaCCo/ToBMOF have accelerated data-driven screening, enabling tabular regressors and 3D graph neural networks (GNNs) to predict textural and adsorption properties orders of magnitude faster than grand canonical Monte Carlo (GCMC) simulations.

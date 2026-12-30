@@ -73,3 +73,5 @@ SHA-256 verification prefixes recorded in `splits_checksums.sha256`:
 
 - **RDKit 14-feature cache:** `hmof_co2_rdkit_features.parquet` (114,678 / 114,711 SMILES parsed OK)
 - **Chem+ 45-feature cache:** `hmof_co2_chemplus_features.parquet` (shape `114,711 × 54`; 45 modeling features, excluding `surface_area_m2g`)
+
+> **Target unit verification (raw `hMOF-10`, isotherm `5105131`):** `co2_uptake_2p5bar` is simulated CO₂ uptake in **`cm³(STP)/g`** at **2.5 bar and 298 K** (`UFF` framework / `TraPPE` CO₂ force field; `mofdb_version: dc8a0295db`; DOI `10.1039/C2EE23201D`).
