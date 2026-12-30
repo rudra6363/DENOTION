@@ -178,15 +178,34 @@ Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid b
 ![Figure S2: SHAP feature attribution summary](../figures/task7_shap_summary.png)
 *Figure S2. Tabular SHAP feature attribution summary highlighting pore geometry and chemical descriptor contributions.*
 
+## Data and Software Availability
+
+All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE + Chem+ 45 `.pt` checkpoints and two XGBoost `chemplus_45` `.json` checkpoints), split definitions, result CSV/Parquet files, FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`), and figures are publicly available at `https://github.com/rudra6363/DENOTION` (Release `v3.0.0`) and archived on Zenodo under DOI `10.5281/zenodo.25753219`. Upstream data provenance and deduplication tolerances are documented in `docs/DATA_PROVENANCE.md` and `docs/DEDUPLICATION_TOLERANCE_LOG.md`.
+
+## Author Notes & AI-Use Disclosure
+
+- **Author List / Affiliations / ORCIDs:** Complete all co-author names, institutional affiliations, ORCIDs, and corresponding author email(s) prior to portal submission.
+- **CRediT / Funding / Conflicts:** Add funding acknowledgments and competing financial interest statement (e.g., "The authors declare no competing financial interest.").
+- **AI-Assistance Disclosure (ACS Policy):** *Add brief statement disclosing any AI-assisted language/code editing tools used during preparation; AI tools are not listed as authors.*
+
+## Graphic Alt-Text Descriptions (ACS JCIM, ≤ 500 chars)
+
+- **TOC Graphic (`figures/toc_graphic.png`):** Two-panel bar chart comparing GSA source-shift leakage tax (R² dropping from 0.91 random to 0.25 hMOF-to-ToBMOF) with unseen-topology CO₂@2.5 bar performance rising from 0.60 pore-only XGBoost to 0.91 ± 0.002 Hybrid 3D GINE + Chem+ 45.
+- **Figure 1 (`figures/fig1_gsa_vs_co2_ood_contrast.png`):** Benchmark contrast showing GSA retains high apparent accuracy on geometry splits but collapses on source shift, while CO₂@2.5 bar separates pore-only, 3D GNN, Chem+, and Hybrid fusion models on unseen topologies.
+- **Figure 2 (`figures/fig2_uncertainty_and_failure_atlas.png`):** Scatter and distribution plots linking cross-model disagreement to actual unseen-topology prediction error (Spearman ρ = 0.3358) alongside the top-5% tail-error failure atlas.
+- **Figure 3 (`figures/fig3_denovo_ga_and_multimetal.png`):** Fifteen-generation genetic algorithm convergence curve and balanced multi-metal (Zn, Cu, V, Zr) in silico candidate MOF blueprints outside the 127,631-MOF catalog.
+- **Figure S1 (`figures/task6_parity.png`):** Parity plot of predicted versus reference target values across grouped and out-of-distribution splits.
+- **Figure S2 (`figures/task7_shap_summary.png`):** Tabular TreeSHAP summary plot ranking void fraction, LCD, molecular weight, FractionCSP3, and PLD contributions.
+
 ## References
 
-1. Wilmer, C. E.; Leaf, M.; Lee, C. Y.; Farha, O. K.; Hauser, B. G.; Hupp, J. T.; Snurr, R. Q. Large-Scale Screening of Hypothetical Metal–Organic Frameworks. *Nature Chemistry* **2012**.
-2. Gómez-Gualdrón, D. A.; Colón, Y. J.; Zhang, X.; Wang, T. C.; Chen, Y.-S.; Hupp, J. T.; Yildirim, T.; Farha, O. K.; Zhang, J.; Snurr, R. Q. Evaluating Topologically Diverse Metal–Organic Frameworks for Cryo-Adsorbed Hydrogen Storage. *Energy & Environmental Science* **2016**.
-3. Chung, Y. G. et al. Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019. *J. Chem. Eng. Data* **2019**, 64 (12), 5985–5998.
-4. Bucior, B. J. et al. Identification Schemes for Metal–Organic Frameworks To Enable Rapid Search and Cheminformatics Analysis. *Crystal Growth & Design* **2019**.
-5. Xie, T.; Grossman, J. C. Crystal Graph Convolutional Neural Networks for an Accurate and Interpretable Prediction of Material Properties. *Phys. Rev. Lett.* **2018**.
-6. Hu, W. et al. Strategies for Pre-Training Graph Neural Networks (GINE). *ICLR* **2020**.
-7. Chen, T.; Guestrin, C. XGBoost: A Scalable Tree Boosting System. *KDD* **2016**.
-8. Ong, S. P. et al. Python Materials Genomics (pymatgen): A Robust, Open-Source Python Library for Materials Analysis. *Comput. Mater. Sci.* **2013**.
+1. Wilmer, C. E.; Leaf, M.; Lee, C. Y.; Farha, O. K.; Hauser, B. G.; Hupp, J. T.; Snurr, R. Q. Large-Scale Screening of Hypothetical Metal–Organic Frameworks. *Nat. Chem.* **2012**, *4* (2), 83–89. DOI: `10.1038/nchem.1192`.
+2. Gómez-Gualdrón, D. A.; Colón, Y. J.; Zhang, X.; Wang, T. C.; Chen, Y.-S.; Hupp, J. T.; Yildirim, T.; Farha, O. K.; Zhang, J.; Snurr, R. Q. Evaluating Topologically Diverse Metal–Organic Frameworks for Cryo-Adsorbed Hydrogen Storage. *Energy Environ. Sci.* **2016**, *9* (10), 3279–3289. DOI: `10.1039/C6EE02104B`.
+3. Chung, Y. G. et al. Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019. *J. Chem. Eng. Data* **2019**, *64* (12), 5985–5998.
+4. Bucior, B. J.; Rosen, A. S.; Haranczyk, M.; Yao, Z.; Ziebel, M. E.; Farha, O. K.; Hupp, J. T.; Siepmann, J. I.; Aspuru-Guzik, A.; Snurr, R. Q. Identification Schemes for Metal–Organic Frameworks To Enable Rapid Search and Cheminformatics Analysis. *Cryst. Growth Des.* **2019**, *19* (11), 6682–6697. DOI: `10.1021/acs.cgd.9b01050`.
+5. Xie, T.; Grossman, J. C. Crystal Graph Convolutional Neural Networks for an Accurate and Interpretable Prediction of Material Properties. *Phys. Rev. Lett.* **2018**, *120*, 145301. DOI: `10.1103/PhysRevLett.120.145301`.
+6. Hu, W.; Liu, B.; Gomes, J.; Zitnik, M.; Liang, P.; Pande, V.; Leskovec, J. Strategies for Pre-Training Graph Neural Networks. *ICLR* **2020** (`arXiv:1905.12265`). DOI: `10.48550/arXiv.1905.12265`.
+7. Chen, T.; Guestrin, C. XGBoost: A Scalable Tree Boosting System. *KDD '16* **2016**, 785–794. DOI: `10.1145/2939672.2939785`.
+8. Ong, S. P.; Richards, W. D.; Jain, A.; Hautier, G.; Kocher, M.; Cholia, S.; Gunter, D.; Chevrier, V. L.; Persson, K. A.; Ceder, G. Python Materials Genomics (pymatgen): A Robust, Open-Source Python Library for Materials Analysis. *Comput. Mater. Sci.* **2013**, *68*, 314–319. DOI: `10.1016/j.commatsci.2012.10.028`.
 9. Landrum, G. RDKit: Open-Source Cheminformatics Software. `https://www.rdkit.org`.
-10. Lundberg, S. M.; Lee, S.-I. A Unified Approach to Interpreting Model Predictions. *NeurIPS* **2017**.
+10. Lundberg, S. M.; Lee, S.-I. A Unified Approach to Interpreting Model Predictions. *Advances in Neural Information Processing Systems (NeurIPS)* **2017**, *30* (`arXiv:1705.07874`). DOI: `10.48550/arXiv.1705.07874`.
