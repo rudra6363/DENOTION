@@ -1,0 +1,97 @@
+[
+  {
+    "rank": 1,
+    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Cu][Cu] MOFid-v1.tbo.cat0",
+    "metals": "Cu",
+    "metal_node_sbu": "[Cu][Cu]",
+    "linkers": [
+      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
+      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+    ],
+    "topology": "tbo.cat0",
+    "pred_co2_2p5bar": 382.02,
+    "target_vf": 0.86,
+    "target_pld_A": 5.54,
+    "target_lcd_A": 6.79,
+    "target_density_gcm3": 0.636,
+    "fg_halogen": 0,
+    "fg_carbonyl": 2,
+    "in_catalog": false
+  },
+  {
+    "rank": 2,
+    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Cu][CuH] MOFid-v1.UNKNOWN.cat0",
+    "metals": "Cu",
+    "metal_node_sbu": "[Cu][CuH]",
+    "linkers": [
+      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
+      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+    ],
+    "topology": "UNKNOWN.cat0",
+    "pred_co2_2p5bar": 378.22,
+    "target_vf": 0.86,
+    "target_pld_A": 4.0,
+    "target_lcd_A": 6.24,
+    "target_density_gcm3": 0.614,
+    "fg_halogen": 0,
+    "fg_carbonyl": 2,
+    "in_catalog": false
+  },
+  {
+    "rank": 3,
+    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].F[Zn][O]([Zn])([Zn])[Zn] MOFid-v1.dia.cat0",
+    "metals": "Zn",
+    "metal_node_sbu": "F[Zn][O]([Zn])([Zn])[Zn]",
+    "linkers": [
+      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
+      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+    ],
+    "topology": "dia.cat0",
+    "pred_co2_2p5bar": 377.69,
+    "target_vf": 0.86,
+    "target_pld_A": 4.2,
+    "target_lcd_A": 7.0,
+    "target_density_gcm3": 0.657,
+    "fg_halogen": 0,
+    "fg_carbonyl": 2,
+    "in_catalog": false
+  },
+  {
+    "rank": 4,
+    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Zn][O]([Zn])([Zn])[Zn] MOFid-v1.pcu.cat2",
+    "metals": "Zn",
+    "metal_node_sbu": "[Zn][O]([Zn])([Zn])[Zn]",
+    "linkers": [
+      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
+      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+    ],
+    "topology": "pcu.cat2",
+    "pred_co2_2p5bar": 377.38,
+    "target_vf": 0.86,
+    "target_pld_A": 4.0,
+    "target_lcd_A": 6.71,
+    "target_density_gcm3": 0.647,
+    "fg_halogen": 0,
+    "fg_carbonyl": 2,
+    "in_catalog": false
+  },
+  {
+    "rank": 5,
+    "novel_mofid": "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N.[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-].[Zn] MOFid-v1.pcu.cat2",
+    "metals": "Zn",
+    "metal_node_sbu": "[Zn]",
+    "linkers": [
+      "N#Cc1cc(c2ccccc2)c(cc1c1ccccc1)C#N",
+      "[O-]C(=O)C#CC12CC(C)C(C(C1C)C)(C(C2C)C)C#CC(=O)[O-]"
+    ],
+    "topology": "pcu.cat2",
+    "pred_co2_2p5bar": 377.38,
+    "target_vf": 0.86,
+    "target_pld_A": 4.0,
+    "target_lcd_A": 6.71,
+    "target_density_gcm3": 0.647,
+    "fg_halogen": 0,
+    "fg_carbonyl": 2,
+    "in_catalog": false
+  }
+]
