@@ -161,6 +161,11 @@ Individual seed R² values were `0.9655, 0.9658, 0.9658` on `split_group_mofid` 
 
 Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid blueprints and target pore descriptors without assembled 3D CIF coordinates, we audited them with both archived `xgb_chemplus45` checkpoints using RDKit linker descriptors plus median-imputed cell stoichiometry (`results/denovo_ga_cross_scores.csv`). While the archived models agreed closely with each other (`224.77–263.73`), they predicted lower uptake than the GA surrogate's peak candidates (**Zn** `pcu.cat1`: `379.84` vs `242.37`/`253.18`, `std = 76.44`; **Cu** `pcu.cat1`: `372.44` vs `243.72`/`249.00`, `std = 72.84`), highlighting expected surrogate optimism and missing 3D-cell features. **Zr** `pcu.cat1` showed the tightest cross-model consensus (`269.77` vs `234.18`/`224.77`, `std = 23.74`). All GA candidates are strictly treated as *in silico* screening proposals pending 3D CIF assembly (e.g., ToBaCCo/UFF relaxation) and GCMC verification (e.g., RASPA).
 
+
+### Zero-Shot Hypothetical-to-Experimental Transfer (hMOF → CoRE MOF 2019)
+
+To test external geometric transfer beyond hypothetical libraries, we trained a pore-only XGBoost regressor (`void_fraction`, `pld`, `lcd`) strictly on hMOF (`N_train = 168,256` rows from the merged master table; zero CoRE MOF exposure) and evaluated it zero-shot on the public experimental **CoRE MOF 2019 ASR** descriptor table (`2019-11-01-ASR-public_12020.csv`, Zenodo record `7691378`, `N_test = 12,020`). Despite a large distribution shift (`hMOF` mean/median `2673.3 / 2509.2 m²/g` vs. CoRE MOF 2019 `1099.0 / 806.8 m²/g`), the model retained **`R² = 0.8796`**, **`RMSE = 402.94 m²/g`**, **`MAE = 285.80 m²/g`**, and **`Spearman ρ = 0.9205`** (`p < 1×10⁻³⁰⁰`; `results/coremof_zero_shot_gsa.csv`). This sharp contrast with `hMOF → ToBMOF` (`R² = 0.2549`) confirms that geometric source-shift failure is strongly library-specific rather than universal on experimental pore distributions.
+
 ## Figures
 
 ![Figure 1: GSA leakage tax vs. CO2@2.5 bar OOD contrast](../figures/fig1_gsa_vs_co2_ood_contrast.png)

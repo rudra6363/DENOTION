@@ -1,0 +1,2 @@
+train_source,test_source,model,N_train,N_test,R2,RMSE,MAE,spearman_rho,spearman_p
+hMOF,CoRE_MOF_2019_ASR,XGBoost_pore_only_3,168256,12020,0.8795690023780567,402.9392096789728,285.7970235151359,0.92046794364986,0.0
