@@ -132,6 +132,9 @@ We present **DENOTION v3.0**, demonstrating that geometry-dominated GSA benchmar
 
 ---
 
+![Figure 4: Zero-shot transfer to experimental CoRE MOF 2019 ASR](../figures/fig4_coremof_zero_shot.png)
+*Figure 4. Zero-shot GSA transfer onto experimental CoRE MOF 2019 ASR (`N = 12,020`), comparing strictly deduplicated `hMOF`-only training (`R² = 0.6796`) against multi-source `hMOF + ToBMOF` training (`R² = 0.7370`, `+0.0574 R²`).*
+
 ## Data and Software Availability
 
 All code, frozen split checksums (`splits_checksums.sha256`), one-command evaluator (`evaluate_denotion.py`), SHA-256-verified Hybrid 3D GINE checkpoints (`models/SHA256SUMS.txt`), provenance logs (`docs/DATA_PROVENANCE.md`, `docs/DEDUPLICATION_TOLERANCE_LOG.md`), figures, and the containerized FastAPI/3Dmol.js portal (`portal/`, `docker/Dockerfile`) are publicly available at `https://github.com/rudra6363/DENOTION` (release `v3.0.0`, commit `984c198`) and archived on Zenodo (DOI: `10.5281/zenodo.25753219`).
@@ -167,6 +170,23 @@ Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid b
 ### Zero-Shot Hypothetical-to-Experimental Transfer (hMOF → CoRE MOF 2019)
 
 To test external geometric transfer beyond hypothetical libraries, we trained a pore-only XGBoost regressor (`void_fraction`, `pld`, `lcd`) strictly on hMOF (`N_train = 168,256` rows from the merged master table; zero CoRE MOF exposure) and evaluated it zero-shot on the public experimental **CoRE MOF 2019 ASR** descriptor table (`2019-11-01-ASR-public_12020.csv`, Zenodo record `7691378`, `N_test = 12,020`). Despite a large distribution shift (`hMOF` mean/median `2673.3 / 2509.2 m²/g` vs. CoRE MOF 2019 `1099.0 / 806.8 m²/g`), the model retained **`R² = 0.8796`**, **`RMSE = 402.94 m²/g`**, **`MAE = 285.80 m²/g`**, and **`Spearman ρ = 0.9205`** (`p < 1×10⁻³⁰⁰`; `results/coremof_zero_shot_gsa.csv`). This sharp contrast with `hMOF → ToBMOF` (`R² = 0.2549`) confirms that geometric source-shift failure is strongly library-specific rather than universal on experimental pore distributions.
+
+
+### Split Conformal Uncertainty Calibration (Nominal 90% Coverage)
+
+Across 100 random 50/50 calibration/evaluation splits (`α = 0.10`; `results/conformal_prediction_intervals.csv`), split conformal prediction intervals on the Hybrid 3D GINE + Chem+ 45 model achieve exact empirical coverage on both regimes:
+- **`split_group_mofid` (`N = 22,979`):** half-width `q90 = ±17.21 (±0.11)`, empirical coverage **`90.04% (±0.39%)`**.
+- **`split_ood_topology` (`N = 6,997`):** half-width `q90 = ±25.33 (±0.36)`, empirical coverage **`89.93% (±0.70%)`**.
+
+### Hybrid Multimodal Branch Ablation (Inference-Time Perturbation)
+
+Masking either representation branch in the saved Hybrid `.pt` checkpoints (`results/hybrid_branch_ablation.csv`) shows that the fusion head relies strongly on both modalities (noting that zeroing one branch at inference moves inputs off-distribution, so standalone `XGBoost chemplus_45` and `3D GINE` remain the primary baselines):
+- **`split_group_mofid`:** `both` **`0.9655`** (`RMSE 11.28`) vs. `chem_only` `0.8623` (`22.54`) vs. `3d_only` `0.2497` (`52.61`).
+- **`split_ood_topology`:** `both` **`0.9052`** (`RMSE 17.03`) vs. `chem_only` `0.8156` (`23.76`) vs. `3d_only` `0.2159` (`48.99`).
+
+### Standalone 3D GNN Convergence Check (15 vs. 30 Epochs)
+
+Doubling training from 15 to 30 epochs (`results/gnn_co2_results_30ep.csv`) improves grouped `R²` for standalone 3D CGCNN (`0.8075 → 0.8516`, RMSE `26.65 → 23.40`) and 3D GINE (`0.8143 → 0.8491`, RMSE `26.18 → 23.60`), but **plateaus on unseen topologies**: CGCNN `0.6513 → 0.6848` (`32.67 → 31.06`) and GINE `0.6838 → 0.6864` (`31.11 → 30.98`, **`+0.0026 R²`**). This confirms that the **`+0.2204 R²`** unseen-topology advantage of Hybrid 3D GINE + Chem+ 45 (`0.9068 ± 0.0024`) reflects genuine multimodal representation gain rather than under-trained GNN baselines.
 
 ## Figures
 

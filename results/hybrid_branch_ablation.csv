@@ -1,0 +1,7 @@
+regime,branch,R2,RMSE,MAE
+split_group_mofid,both,0.9655,11.28,7.96
+split_group_mofid,chem_only,0.8623,22.54,17.48
+split_group_mofid,3d_only,0.2497,52.61,43.05
+split_ood_topology,both,0.9052,17.03,11.7
+split_ood_topology,chem_only,0.8156,23.76,18.19
+split_ood_topology,3d_only,0.2159,48.99,39.14

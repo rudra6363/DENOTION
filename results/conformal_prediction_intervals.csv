@@ -1,0 +1,3 @@
+regime,N,nominal_coverage,half_width_q90_mean,half_width_q90_std,empirical_coverage_mean,empirical_coverage_std,full_width_median_pct_of_range
+split_group_mofid,22979,0.9,17.213,0.114,0.9004,0.0039,9.31
+split_ood_topology,6997,0.9,25.33,0.358,0.8993,0.007,15.68
