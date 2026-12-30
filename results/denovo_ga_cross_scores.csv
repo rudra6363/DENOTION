@@ -1,0 +1,9 @@
+rank,metals,topology,pred_co2_2p5bar,target_vf,target_pld_A,target_lcd_A,in_catalog,xgb_group_pred,xgb_ood_topo_pred,disagreement_std,status
+1,Zn,pcu.cat1,379.84,0.855,5.71,7.45,False,242.37,253.18,76.44,in_silico_proposal_needs_3D_CIF_and_GCMC
+2,Cu,pcu.cat1,372.44,0.86,4.84,7.59,False,243.72,249.0,72.84,in_silico_proposal_needs_3D_CIF_and_GCMC
+3,V,pcu,325.98,0.853,5.08,6.8,False,232.65,227.85,55.32,in_silico_proposal_needs_3D_CIF_and_GCMC
+4,Zr,pcu.cat1,269.77,0.791,4.44,5.86,False,234.18,224.77,23.74,in_silico_proposal_needs_3D_CIF_and_GCMC
+5,Zn,pcu.cat3,338.81,0.857,5.3,6.94,False,248.61,257.13,49.8,in_silico_proposal_needs_3D_CIF_and_GCMC
+6,Zn,rna.cat0,337.26,0.855,5.47,7.63,False,241.69,259.74,50.78,in_silico_proposal_needs_3D_CIF_and_GCMC
+7,Zn,pcu.cat0,336.17,0.86,4.0,7.27,False,260.17,263.73,42.89,in_silico_proposal_needs_3D_CIF_and_GCMC
+8,Zn,dia.cat0,305.63,0.855,6.34,7.96,False,240.4,248.1,35.65,in_silico_proposal_needs_3D_CIF_and_GCMC

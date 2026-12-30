@@ -145,6 +145,22 @@ All code, frozen split checksums (`splits_checksums.sha256`), one-command evalua
 
 Paired bootstrap resampling (10,000 resamples, seed 42) and one-sided paired Wilcoxon signed-rank tests (`|e_Hybrid| < |e_XGBoost|`) confirm that the Hybrid 3D GINE + Chem+ 45 improvement is statistically significant on both splits: on `split_group_mofid` (`N = 22,979`), `ΔRMSE = −1.1060` (95% CI `[−1.2667, −0.9323]`), `ΔMAE = −0.8210` (`[−0.9068, −0.7315]`), `p = 6.321×10⁻⁵⁸`; on `split_ood_topology` (`N = 6,997`), `ΔRMSE = −1.7032` (95% CI `[−2.0388, −1.3708]`), `ΔMAE = −1.1450` (`[−1.3782, −0.9185]`), `p = 2.022×10⁻⁸`.
 
+
+### Multi-Seed Stability (3 Seeds: 42, 123, 2026)
+
+To confirm that the Hybrid 3D GINE + Chem+ 45 advantage is insensitive to random initialization, we repeated the 15-epoch training across three random seeds (`[42, 123, 2026]`) on all `114,711` hMOF graphs (`results/hybrid_gine_3seed_summary.csv`):
+
+| Regime | R² (mean ± std) | RMSE (mean ± std) | MAE (mean ± std) |
+| --- | --- | --- | --- |
+| `split_group_mofid` | 0.9657 ± 0.0002 | 11.25 ± 0.02 | 7.94 ± 0.02 |
+| `split_ood_topology` | 0.9068 ± 0.0024 | 16.89 ± 0.22 | 11.45 ± 0.18 |
+
+Individual seed R² values were `0.9655, 0.9658, 0.9658` on `split_group_mofid` and `0.9058, 0.9050, 0.9095` on `split_ood_topology`.
+
+### Cross-Scoring of De-Novo GA Proposals (Surrogate-Optimism Audit)
+
+Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid blueprints and target pore descriptors without assembled 3D CIF coordinates, we audited them with both archived `xgb_chemplus45` checkpoints using RDKit linker descriptors plus median-imputed cell stoichiometry (`results/denovo_ga_cross_scores.csv`). While the archived models agreed closely with each other (`224.77–263.73`), they predicted lower uptake than the GA surrogate's peak candidates (**Zn** `pcu.cat1`: `379.84` vs `242.37`/`253.18`, `std = 76.44`; **Cu** `pcu.cat1`: `372.44` vs `243.72`/`249.00`, `std = 72.84`), highlighting expected surrogate optimism and missing 3D-cell features. **Zr** `pcu.cat1` showed the tightest cross-model consensus (`269.77` vs `234.18`/`224.77`, `std = 23.74`). All GA candidates are strictly treated as *in silico* screening proposals pending 3D CIF assembly (e.g., ToBaCCo/UFF relaxation) and GCMC verification (e.g., RASPA).
+
 ## Figures
 
 ![Figure 1: GSA leakage tax vs. CO2@2.5 bar OOD contrast](../figures/fig1_gsa_vs_co2_ood_contrast.png)
