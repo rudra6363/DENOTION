@@ -6,14 +6,14 @@
 
 
 **Target Journal:** ACS *Journal of Chemical Information and Modeling (JCIM)*  
-**Repository & Release:** `https://github.com/rudra6363/DENOTION` (`v3.0.0`, commit `984c198`)  
+**Repository & Release:** `https://github.com/rudra6363/DENOTION` (`v3.0.0` release; revised `main` branch)  
 **Archive DOI:** `10.5281/zenodo.25753219`
 
 ---
 
 ## Abstract
 
-Random-split benchmarks on geometric surface area (GSA) routinely inflate apparent machine learning (ML) accuracy for metal–organic frameworks (MOFs) while masking cross-source and chemical generalization failures. We introduce **DENOTION v3.0**, a leakage-controlled framework over **127,631 structurally deduplicated MOFs** (114,711 hMOF, 12,920 ToBMOF; 4,879 polymorph buckets preserved), demonstrating that pore-only GSA models collapse under cross-source transfer (hMOF → ToBMOF, `R² = 0.2549`, Δ`R² = −0.6511`). On *in silico* hMOF CO₂ uptake at 2.5 bar (`surface_area_m2g` excluded), our **Hybrid 3D GINE + 45-feature Chem+ model** reaches `R² = 0.9655` (RMSE `11.28`) on grouped `mofid_core` splits and `R² = 0.9052` (RMSE `17.03`, **51.4% lower RMSE** than pore-only XGBoost) on unseen topologies, significantly outperforming `chemplus_45` XGBoost (`ΔRMSE = −1.7032`, 95% CI `[−2.0388, −1.3708]`, paired Wilcoxon `p = 2.022×10⁻⁸`). Finally, cross-model disagreement tracks unseen-topology error (Spearman `ρ = 0.3358`), and an open FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`) proposes 8 balanced multi-metal (**Zn, Cu, V, Zr**) *in silico* candidate blueprints outside the training catalog awaiting geometric and GCMC validation.
+Random-split benchmarks on geometric surface area (GSA) routinely inflate apparent machine learning (ML) accuracy for metal–organic frameworks (MOFs) while masking cross-source and chemical generalization failures. We introduce **DENOTION v3.0**, a leakage-controlled framework over **127,631 structurally deduplicated MOFs** (114,711 hMOF, 12,920 ToBMOF; 4,879 polymorph buckets preserved), demonstrating that pore-only GSA models collapse under cross-source transfer (hMOF → ToBMOF, `R² = 0.2549`, Δ`R² = −0.6511`). On *in silico* hMOF CO₂ uptake at 2.5 bar (`surface_area_m2g` excluded), our **Hybrid 3D GINE + 45-feature Chem+ model** reaches `R² = 0.9657 ± 0.0002` (RMSE `11.25 ± 0.02`) on grouped `mofid_core` splits and `R² = 0.9068 ± 0.0024` (RMSE `16.89 ± 0.22`, **51.8% lower RMSE** than pore-only XGBoost) across 3 seeds on unseen topologies; the archived seed-42 checkpoint (`R² = 0.9052`, RMSE `17.03`) significantly outperforms `chemplus_45` XGBoost (`ΔRMSE = −1.7032`, 95% CI `[−2.0388, −1.3708]`, paired Wilcoxon `p = 2.022×10⁻⁸`). Finally, cross-model disagreement tracks unseen-topology error (Spearman `ρ = 0.3358`), and an open FastAPI/3Dmol.js portal (`POST /recommend`, `POST /generate`) proposes 8 balanced multi-metal (**Zn, Cu, V, Zr**) *in silico* candidate blueprints outside the training catalog awaiting geometric and GCMC validation.
 
 ---
 
@@ -164,7 +164,7 @@ Individual seed R² values were `0.9655, 0.9658, 0.9658` on `split_group_mofid` 
 
 ### Cross-Scoring of De-Novo GA Proposals (Surrogate-Optimism Audit)
 
-Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid blueprints and target pore descriptors without assembled 3D CIF coordinates, we audited them with both archived `xgb_chemplus45` checkpoints using RDKit linker descriptors plus median-imputed cell stoichiometry (`results/denovo_ga_cross_scores.csv`). While the archived models agreed closely with each other (`224.77–263.73`), they predicted lower uptake than the GA surrogate's peak candidates (**Zn** `pcu.cat1`: `379.84` vs `242.37`/`253.18`, `std = 76.44`; **Cu** `pcu.cat1`: `372.44` vs `243.72`/`249.00`, `std = 72.84`), highlighting expected surrogate optimism and missing 3D-cell features. **Zr** `pcu.cat1` showed the tightest cross-model consensus (`269.77` vs `234.18`/`224.77`, `std = 23.74`). All GA candidates are strictly treated as *in silico* screening proposals pending 3D CIF assembly (e.g., ToBaCCo/UFF relaxation) and GCMC verification (e.g., RASPA).
+Because de-novo GA outputs (`results/denovo_generated_mofs.csv`) specify MOFid blueprints and target pore descriptors without assembled 3D CIF coordinates, we audited them with both archived `xgb_chemplus45` checkpoints using RDKit linker descriptors plus median-imputed cell stoichiometry — notably median-imputing `vol_per_atom` (top importance feature, `0.1887`), which compresses predicted variance across candidates (`results/denovo_ga_cross_scores.csv`). While the archived models agreed closely with each other (`224.77–263.73`), they predicted lower uptake than the GA surrogate's peak candidates (**Zn** `pcu.cat1`: `379.84` vs `242.37`/`253.18`, `std = 76.44`; **Cu** `pcu.cat1`: `372.44` vs `243.72`/`249.00`, `std = 72.84`), highlighting expected surrogate optimism and missing 3D-cell features. **Zr** `pcu.cat1` showed the tightest cross-model consensus (`269.77` vs `234.18`/`224.77`, `std = 23.74`). All GA candidates are strictly treated as *in silico* screening proposals pending 3D CIF assembly (e.g., ToBaCCo/UFF relaxation) and GCMC verification (e.g., RASPA).
 
 
 ### Zero-Shot Hypothetical-to-Experimental Transfer (hMOF → CoRE MOF 2019)
@@ -203,7 +203,7 @@ Doubling training from 15 to 30 epochs (`results/gnn_co2_results_30ep.csv`) impr
 *Figure S1. Parity plot comparing predicted versus reference target values across grouped/OOD evaluation splits.*
 
 ![Figure S2: SHAP feature attribution summary](../figures/task7_shap_summary.png)
-*Figure S2. Tabular SHAP feature attribution summary highlighting pore geometry and chemical descriptor contributions.*
+*Figure S2. Tabular TreeSHAP feature attribution summary for the **GSA (m²/g)** surrogate model (not CO₂@2.5 bar), highlighting void fraction (`1438.03 m²/g`), LCD (`181.61`), MolWt (`106.98`), FractionCSP3 (`101.62`), and PLD (`96.07`).*
 
 ## Data and Software Availability
 
@@ -221,6 +221,7 @@ All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE
 - **Figure 1 (`figures/fig1_gsa_vs_co2_ood_contrast.png`):** Benchmark contrast showing GSA retains high apparent accuracy on geometry splits but collapses on source shift, while CO₂@2.5 bar separates pore-only, 3D GNN, Chem+, and Hybrid fusion models on unseen topologies.
 - **Figure 2 (`figures/fig2_uncertainty_and_failure_atlas.png`):** Scatter and distribution plots linking cross-model disagreement to actual unseen-topology prediction error (Spearman ρ = 0.3358) alongside the top-5% tail-error failure atlas.
 - **Figure 3 (`figures/fig3_denovo_ga_and_multimetal.png`):** Fifteen-generation genetic algorithm convergence curve and balanced multi-metal (Zn, Cu, V, Zr) in silico candidate MOF blueprints outside the 127,631-MOF catalog.
+- **Figure 4 (`figures/fig4_coremof_zero_shot.png`):** Two-panel hexbin parity plot showing zero-shot experimental GSA transfer onto CoRE MOF 2019 ASR (N = 12,020), where adding deduplicated ToBMOF to hMOF improves R² from 0.68 to 0.74 and reduces RMSE by 61.8 m²/g.
 - **Figure S1 (`figures/task6_parity.png`):** Parity plot of predicted versus reference target values across grouped and out-of-distribution splits.
 - **Figure S2 (`figures/task7_shap_summary.png`):** Tabular TreeSHAP summary plot ranking void fraction, LCD, molecular weight, FractionCSP3, and PLD contributions.
 
@@ -228,11 +229,11 @@ All code, checksummed model weights (`models/SHA256SUMS.txt`: two Hybrid 3D GINE
 
 1. Wilmer, C. E.; Leaf, M.; Lee, C. Y.; Farha, O. K.; Hauser, B. G.; Hupp, J. T.; Snurr, R. Q. Large-Scale Screening of Hypothetical Metal–Organic Frameworks. *Nat. Chem.* **2012**, *4* (2), 83–89. DOI: `10.1038/nchem.1192`.
 2. Gómez-Gualdrón, D. A.; Colón, Y. J.; Zhang, X.; Wang, T. C.; Chen, Y.-S.; Hupp, J. T.; Yildirim, T.; Farha, O. K.; Zhang, J.; Snurr, R. Q. Evaluating Topologically Diverse Metal–Organic Frameworks for Cryo-Adsorbed Hydrogen Storage. *Energy Environ. Sci.* **2016**, *9* (10), 3279–3289. DOI: `10.1039/C6EE02104B`.
-3. Chung, Y. G. et al. Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019. *J. Chem. Eng. Data* **2019**, *64* (12), 5985–5998.
+3. Chung, Y. G.; Haldoupis, E.; Bucior, B. J.; Haranczyk, M.; Lee, S.; Zhang, H.; Vogiatzis, K. D.; Milisavljevic, M.; Ling, S.; Camp, J. S.; Slater, B.; Siepmann, J. I.; Sholl, D. S.; Snurr, R. Q. Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019. *J. Chem. Eng. Data* **2019**, *64* (12), 5985–5998. DOI: `10.1021/acs.jced.9b00835`.
 4. Bucior, B. J.; Rosen, A. S.; Haranczyk, M.; Yao, Z.; Ziebel, M. E.; Farha, O. K.; Hupp, J. T.; Siepmann, J. I.; Aspuru-Guzik, A.; Snurr, R. Q. Identification Schemes for Metal–Organic Frameworks To Enable Rapid Search and Cheminformatics Analysis. *Cryst. Growth Des.* **2019**, *19* (11), 6682–6697. DOI: `10.1021/acs.cgd.9b01050`.
 5. Xie, T.; Grossman, J. C. Crystal Graph Convolutional Neural Networks for an Accurate and Interpretable Prediction of Material Properties. *Phys. Rev. Lett.* **2018**, *120*, 145301. DOI: `10.1103/PhysRevLett.120.145301`.
 6. Hu, W.; Liu, B.; Gomes, J.; Zitnik, M.; Liang, P.; Pande, V.; Leskovec, J. Strategies for Pre-Training Graph Neural Networks. *ICLR* **2020** (`arXiv:1905.12265`). DOI: `10.48550/arXiv.1905.12265`.
 7. Chen, T.; Guestrin, C. XGBoost: A Scalable Tree Boosting System. *KDD '16* **2016**, 785–794. DOI: `10.1145/2939672.2939785`.
 8. Ong, S. P.; Richards, W. D.; Jain, A.; Hautier, G.; Kocher, M.; Cholia, S.; Gunter, D.; Chevrier, V. L.; Persson, K. A.; Ceder, G. Python Materials Genomics (pymatgen): A Robust, Open-Source Python Library for Materials Analysis. *Comput. Mater. Sci.* **2013**, *68*, 314–319. DOI: `10.1016/j.commatsci.2012.10.028`.
-9. Landrum, G. RDKit: Open-Source Cheminformatics Software. `https://www.rdkit.org`.
+9. Landrum, G. RDKit: Open-Source Cheminformatics Software, version `2026.03.1`. `https://www.rdkit.org`.
 10. Lundberg, S. M.; Lee, S.-I. A Unified Approach to Interpreting Model Predictions. *Advances in Neural Information Processing Systems (NeurIPS)* **2017**, *30* (`arXiv:1705.07874`). DOI: `10.48550/arXiv.1705.07874`.
