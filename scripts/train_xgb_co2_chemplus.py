@@ -185,6 +185,9 @@ for sp_name in ["split_group_mofid", "split_ood_topology"]:
         n_jobs=8,
     )
     model.fit(X_tr, y_tr)
+    model_dir = Path.home() / "denotion-mof/models"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    model.save_model(str(model_dir / f"xgb_chemplus45_{sp_name}.json"))
     pred = model.predict(X_te)
     r2 = float(r2_score(y_te, pred))
     rmse = float(np.sqrt(mean_squared_error(y_te, pred)))

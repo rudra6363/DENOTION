@@ -137,21 +137,24 @@ All code, frozen split checksums (`splits_checksums.sha256`), one-command evalua
 ---
 
 
+
+
+
 ## Figures
 
-[../figures/fig1_gsa_vs_co2_ood_contrast.png]
+![Figure 1: GSA leakage tax vs. CO2@2.5 bar OOD contrast](../figures/fig1_gsa_vs_co2_ood_contrast.png)
 *Figure 1. Source-shift leakage tax for geometric surface area (GSA) contrasted against CO₂@2.5 bar out-of-distribution topology generalization across single-modality and Hybrid 3D GINE + Chem+ 45 models.*
 
-[../figures/fig2_uncertainty_and_failure_atlas.png]
+![Figure 2: Cross-model uncertainty and failure atlas](../figures/fig2_uncertainty_and_failure_atlas.png)
 *Figure 2. Cross-model disagreement versus absolute error on unseen topologies (`split_ood_topology`, N = 6,997; Spearman ρ = 0.3358) and top-5% tail-error failure atlas.*
 
-[../figures/fig3_denovo_ga_and_multimetal.png]
+![Figure 3: De-novo GA convergence and balanced multi-metal candidates](../figures/fig3_denovo_ga_and_multimetal.png)
 *Figure 3. Fifteen-generation genetic algorithm convergence curve and balanced multi-metal (Zn, Cu, V, Zr) in silico candidate set proposed outside the 127,631-MOF catalog.*
 
-[../figures/task6_parity.png]
+![Figure S1: Parity plot](../figures/task6_parity.png)
 *Figure S1. Parity plot comparing predicted versus reference target values across grouped/OOD evaluation splits.*
 
-[../figures/task7_shap_summary.png]
+![Figure S2: SHAP feature attribution summary](../figures/task7_shap_summary.png)
 *Figure S2. Tabular SHAP feature attribution summary highlighting pore geometry and chemical descriptor contributions.*
 
 ## References

@@ -111,5 +111,5 @@ for ax, mname in zip(axes, models):
     ax.set_xlabel("True Surface Area (m²/g)")
     ax.set_ylabel("Predicted Surface Area (m²/g)")
 plt.tight_layout()
-plt.savefig(OUT_PNG)
+plt.savefig(OUT_PNG, dpi=300, bbox_inches='tight')
 print(f"Saved parity plot -> {OUT_PNG}")
