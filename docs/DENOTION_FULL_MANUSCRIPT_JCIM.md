@@ -2,7 +2,7 @@
 
 **Sanket P. Sherikar**¹ ([ORCID: 0009-0009-3321-8181](https://orcid.org/0009-0009-3321-8181)), **Sanket Gaikwad**¹, **Raghavaiah Pallepogu**¹\* ([ORCID: 0000-0002-1560-8356](https://orcid.org/0000-0002-1560-8356))  
 ¹*Department of Chemistry, Central University of Karnataka (CUK), Kadaganchi, Kalaburagi, Karnataka, India*  
-\*Corresponding author email: `[add Dr. Raghavaiah Pallepogu's institutional email before upload]`
+\*Corresponding author email: `raghavaiahp@cuk.ac.in`
 
 
 **Target Journal:** ACS *Journal of Chemical Information and Modeling (JCIM)*  
